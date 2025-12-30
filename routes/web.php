@@ -7,6 +7,8 @@ use App\Livewire\Settings\TwoFactor;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
 
+use App\Http\Controllers\MenuController;
+
 Route::get('/', function () {
     return view('welcome');
 })->name('home');
@@ -15,9 +17,20 @@ Route::view('dashboard', 'dashboard')
     ->middleware(['auth', 'verified'])
     ->name('dashboard');
 
-Route::view('menu', 'menu')
+Route::view('order-status', 'order-status')
     ->middleware(['auth', 'verified'])
-    ->name('menu');
+    ->name('order-status');
+
+Route::view('notification', 'notification')
+    ->middleware(['auth', 'verified'])
+    ->name('notification');
+
+Route::view('chat', 'chat')
+    ->middleware(['auth', 'verified'])
+    ->name('chat');
+
+
+Route::get('/menu', [MenuController::class, 'index'])->name('menu');
 
 Route::middleware(['auth'])->group(function () {
     Route::redirect('settings', 'settings/profile');

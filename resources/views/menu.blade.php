@@ -46,6 +46,7 @@
                     <!-- CART -->
                     <div class="relative">
                         <button
+                            onclick="openCart()"
                             class="border border-gray-300 text-gray-700
                                    p-3 rounded-full bg-white
                                    hover:bg-green-700 hover:text-white transition">
@@ -137,41 +138,22 @@
             <!-- MENU GRID -->
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
 
-                <!-- CARD TEMPLATE -->
-                @php
-                    $menus = [
-                        ['img'=>'tempe_goreng.png','name'=>'Tempe Goreng','price'=>'Rp 5.000'],
-                        ['img'=>'ayam_geprek.png','name'=>'Ayam Geprek','price'=>'Rp 12.000'],
-                        ['img'=>'ayam_bakar.png','name'=>'Ayam Bakar','price'=>'Rp 12.000'],
-                        ['img'=>'ayam_kecap.png','name'=>'Ayam Kecap','price'=>'Rp 15.000'],
-                        ['img'=>'kopi.jpg','name'=>'Kopi Panas','price'=>'Rp 10.000'],
-                        ['img'=>'es-teh.jpg','name'=>'Es Teh','price'=>'Rp 10.000'],
-                        ['img'=>'es-jeruk.png','name'=>'Es Jeruk','price'=>'Rp 10.000'],
-                        ['img'=>'tahu.png','name'=>'Tahu Goreng','price'=>'Rp 5.000'],
-                        ['img'=>'aqua.png','name'=>'Aqua','price'=>'Rp 5.000'],
-                        ['img'=>'ikan bakar.jpg','name'=>'Ikan bakar','price'=>'Rp 15.000'],
-                    ];
-                @endphp
 
                 @foreach ($menus as $menu)
-                <div class="border border-gray-200 rounded-xl overflow-hidden
-                            bg-white hover:shadow-lg transition flex flex-col">
+                <div
+                    class="menu-card cursor-pointer bg-white rounded-xl border
+                        hover:shadow-lg transition flex flex-col"
+                    data-name="{{ $menu['name'] }}"
+                    data-price="{{ $menu['price'] }}"
+                    data-img="{{ asset('images/'.$menu['img']) }}"
+                    data-desc="{{ $menu['desc'] }}"
+                >
+                    <img src="{{ asset('images/'.$menu['img']) }}"
+                        class="h-40 w-full object-cover rounded-t-xl">
 
-                    <!-- 70% IMAGE -->
-                    <div class="h-[70%]">
-                        <img src="{{ asset('images/' . $menu['img']) }}"
-                            class="w-full h-full object-cover">
-                    </div>
-
-                    <!-- DIVIDER -->
-                    <div class="border-t border-gray-200"></div>
-
-                    <!-- 30% INFO -->
-                    <div class="h-[30%] flex items-center justify-between px-4 py-3">
-
-                        <!-- LEFT TEXT -->
+                    <div class="p-4 flex justify-between items-center">
                         <div>
-                            <h3 class="font-semibold text-sm text-gray-800 leading-tight">
+                            <h3 class="font-semibold text-sm text-gray-800">
                                 {{ $menu['name'] }}
                             </h3>
                             <p class="text-green-700 text-sm">
@@ -179,15 +161,10 @@
                             </p>
                         </div>
 
-                        <!-- RIGHT BUTTON -->
-                        <button
-                            class="bg-green-700 hover:bg-green-800
-                                text-white w-9 h-9 rounded-md
-                                flex items-center justify-center
-                                font-bold text-lg">
+                        <span class="bg-green-700 text-white w-8 h-8 rounded-md
+                                    flex items-center justify-center">
                             +
-                        </button>
-
+                        </span>
                     </div>
                 </div>
                 @endforeach
@@ -197,4 +174,15 @@
 
         </div>
     </div>
+
+    {{-- MODAL --}}
+    @include('partials.menu-modal')
+    {{-- JS --}}
+    @include('partials.menu-modal')
+    <script src="{{ asset('js/menu-modal.js') }}"></script>
+
+    @include('partials.cart-modal')
+    <script src="{{ asset('js/cart-modal.js') }}"></script>
+
 </x-layouts.app>
+
